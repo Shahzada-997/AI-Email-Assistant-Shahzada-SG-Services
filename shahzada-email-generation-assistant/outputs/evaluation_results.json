@@ -1,0 +1,1806 @@
+{
+  "metadata": {
+    "generated_at": "2026-06-19T01:38:31.431589",
+    "provider": "Cohere",
+    "model": "command-a-plus-05-2026",
+    "total_scenarios": 10
+  },
+  "prompt_engineering": {
+    "technique_declaration": "Advanced prompting technique used: Role-Playing + Few-Shot Examples + Private Structured Planning.\n\n1. Role-Playing: the model is assigned the role of a senior corporate communications specialist.\n2. Few-Shot Examples: two reference examples demonstrate desired email structure, tone control, and fact inclusion.\n3. Private Structured Planning: the model silently checks sender goal, audience needs, required facts, tone, final format, and sign-off before writing. The reasoning is never shown to the user; only the final email is returned.",
+    "prompt_template": "SYSTEM ROLE:\nYou are a senior corporate communications specialist with 20 years of experience.\nUse role-playing, few-shot examples, and private structured planning to produce a clear professional email.\nNever reveal planning. Never mention models, prompts, tools, or internal methods.\nInclude every user-provided key fact and do not invent facts.\n\nFEW-SHOT EXAMPLES:\nExample 1\nIntent: Follow up on an AI Engineer application\nKey Facts:\n- Company needs automation\n- Sender can build LLM workflows\n- Delay means losing time and money\nTone: Direct and persuasive\nFinal email:\nSubject: Follow-Up on AI Engineer Application\n\nHello [Hiring Team],\n\nI am following up on my AI Engineer application because I believe I can help your team solve a real operational problem: manual work that slows productivity and costs money.\n\nI build LLM workflows that automate repetitive tasks, reduce delays, and give teams more time for higher-value work. Every day automation is delayed, the company continues losing time and revenue opportunity.\n\nIf you are open to it, let us schedule a 10-minute call. I can show you exactly where an LLM workflow would create value.\n\nBest regards,\n[Your Name]\n\nExample 2\nIntent: Refuse a client's request to add more features for free\nKey Facts:\n- Initial budget covered 3 features\n- Client requested 2 extra features\n- Additional payment is required\nTone: Polite but strict\nFinal email:\nSubject: Scope and Budget for Additional Features\n\nHi [Client Name],\n\nI reviewed your request for the 2 additional features. I want to be clear that our original budget covered the first 3 agreed features only.\n\nThe extra items will require additional development time, testing, and support, so I cannot include them for free. If you want to move forward with those features, we need to update the budget before I start the work.\n\nPlease let me know how you would like to proceed.\n\nRegards,\n[Your Name]\n\nUSER INPUTS:\nIntent: {intent}\nKey Facts: {key_facts}\nTone: {tone}\nRecent history/style memory: {history}\n\nPRIVATE SILENT PROCESS:\n1. Identify the sender goal.\n2. Identify recipient expectations.\n3. Build a fact ledger and ensure each key fact is represented.\n4. Plan subject, greeting, concise body, action request, and required sign-off.\n5. Write only the final ready-to-send email.\n\nOUTPUT RULES:\n- Output only the final email.\n- Start with Subject:.\n- Preserve names, dates, numbers, placeholders, and action requests exactly where possible.\n- Keep wording natural, human, concise, and professional.\n- Follow the tone-specific guidance exactly.\n- If the human reference style is direct, concise, urgent, casual, or persuasive, mirror that style rather than defaulting to generic corporate wording.\n- Avoid generic filler when a direct opening is stronger.\n- Always end with a complete professional sign-off and sender placeholder, such as \"Regards,\n[Your Name]\" or \"Best regards,\n[Your Name]\".\n- Do not include analysis, steps, notes, markdown, code fences, or model/tool references."
+  },
+  "metric_definitions": {
+    "metric_1_fact_recall": "Automated keyword matching with 60% threshold for each required fact.",
+    "metric_2_tone_accuracy": "Judge-based tone fit score from 0 to 10, normalised to 0-1.",
+    "metric_3_professional_quality": "Grammar/clarity/conciseness/polish score plus automated format checks."
+  },
+  "strategies": {
+    "A": {
+      "name": "Advanced",
+      "techniques": [
+        "Role-playing",
+        "Few-shot examples",
+        "private planning"
+      ]
+    },
+    "B": {
+      "name": "Basic",
+      "techniques": [
+        "Simple direct prompt"
+      ]
+    }
+  },
+  "summary": {
+    "strategy_a": {
+      "m1_fact_recall": 0.933,
+      "m2_tone_accuracy": 0.79,
+      "m3_professional_quality": 0.83,
+      "overall_score": 0.851
+    },
+    "strategy_b": {
+      "m1_fact_recall": 0.85,
+      "m2_tone_accuracy": 0.83,
+      "m3_professional_quality": 0.82,
+      "overall_score": 0.833
+    },
+    "winner": "A",
+    "improvement_pct": 2.2
+  },
+  "detailed_results": [
+    {
+      "scenario": {
+        "id": 1,
+        "name": "AI Engineer Application Follow-Up",
+        "intent": "Follow up on AI Engineer application.",
+        "key_facts": "- SG Services needs automation.\n- I can build LLM workflows.\n- Delay means losing money.",
+        "tone": "Direct and persuasive",
+        "reference_email": "Subject: Follow-Up on AI Engineer Application\n\nHello SG Services Hiring Team,\n\nI am following up on my AI Engineer application. Look, I know you guys get a lot of CVs every day, but right now your team is probably doing a lot of manual tasks that are basically killing your productivity. I can automate your entire workflow using LLM. Every day you wait to implement this, the company is technically losing time and money. Let's just sit for a 10-minute call and I will show you exactly how to fix this. Let me know when you are free.\n\nBest regards,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Follow-Up on AI Engineer Application – SG Services\n\nHello Hiring Team,\n\nI am following up on my AI Engineer application because SG Services needs automation, and I can build LLM workflows that deliver immediate ROI. Every day the automation is delayed, the company loses money.\n\nLet’s schedule a 15‑minute call this week to discuss how I can implement a workflow that starts saving costs right away. Please confirm a time that works for you.\n\nBest regards,\n[Your Name]",
+          "email": "Subject: Follow-Up on AI Engineer Application – SG Services\n\nHello Hiring Team,\n\nI am following up on my AI Engineer application because SG Services needs automation, and I can build LLM workflows that deliver immediate ROI. Every day the automation is delayed, the company loses money.\n\nLet’s schedule a 15‑minute call this week to discuss how I can implement a workflow that starts saving costs right away. Please confirm a time that works for you.\n\nBest regards,\n[Your Name]",
+          "subject": "Follow-Up on AI Engineer Application – SG Services",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Direct and persuasive"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "SG Services needs automation.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "servic",
+                  "need",
+                  "automation"
+                ]
+              },
+              {
+                "fact": "I can build LLM workflows.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "build",
+                  "llm",
+                  "workflow"
+                ]
+              },
+              {
+                "fact": "Delay means losing money.",
+                "recalled": true,
+                "keyword_match_ratio": 0.75,
+                "keywords_checked": [
+                  "delay",
+                  "mean",
+                  "los",
+                  "money"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 1.0,
+            "raw_score": 10,
+            "reasoning": "The email is concise, urgent, and clearly persuasive, matching the requested direct and persuasive tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.95
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Follow-up: AI Engineer Application – Ready to Accelerate SG Services Automation  \n\nDear [Hiring Manager’s Name],\n\nI am following up on my recent application for the AI Engineer position at SG Services.  \n\n- SG Services needs automation to improve efficiency and reduce costs.  \n- I can build LLM workflows that deliver immediate, measurable ROI.  \n- Each day of delay means lost revenue for SG Services.  \n\nImplementing my solution now can prevent further financial loss and start generating value right away. I am eager to discuss how I can begin delivering results for your team.\n\nThank you for your consideration. I look forward to your response.\n\nSincerely,  \n[Your Full Name]  \n[Phone Number]  \n[Email Address]  \n[LinkedIn Profile]",
+          "email": "Subject: Follow-up: AI Engineer Application – Ready to Accelerate SG Services Automation\n\nDear [Hiring Manager’s Name],\n\nI am following up on my recent application for the AI Engineer position at SG Services.\n\n- SG Services needs automation to improve efficiency and reduce costs.\n- I can build LLM workflows that deliver immediate, measurable ROI.\n- Each day of delay means lost revenue for SG Services.\n\nImplementing my solution now can prevent further financial loss and start generating value right away. I am eager to discuss how I can begin delivering results for your team.\n\nThank you for your consideration. I look forward to your response.\n\nSincerely,\n[Your Full Name]\n[Phone Number]\n[Email Address]\n[LinkedIn Profile]",
+          "subject": "Follow-up: AI Engineer Application – Ready to Accelerate SG Services Automation",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Direct and persuasive"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "SG Services needs automation.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "servic",
+                  "need",
+                  "automation"
+                ]
+              },
+              {
+                "fact": "I can build LLM workflows.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "build",
+                  "llm",
+                  "workflow"
+                ]
+              },
+              {
+                "fact": "Delay means losing money.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "delay",
+                  "mean",
+                  "los",
+                  "money"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.9,
+            "raw_score": 9,
+            "reasoning": "The email is concise, urgent, and persuasive, matching the direct tone requested.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.917
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 2,
+        "name": "Internal AI Tool Proposal",
+        "intent": "Proposing an internal AI tool to the manager.",
+        "key_facts": "- HR takes hours to screen CVs.\n- AI can do it in 2 seconds.\n- Boosts productivity.",
+        "tone": "Brainstorming and slightly manipulative",
+        "reference_email": "Subject: Idea for Automating CV Screening\n\nHi Manager,\n\nI was just thinking about our current workload. Honestly, screening hundreds of CVs manually is a huge waste of your energy. Human brain is not meant for this repetitive work. Why don't we build a small AI tool? It will scan the CVs and give you the top 5 candidates in literally 2 seconds. You will get 90% of your time back to do actual important work. Think about it, it's a massive productivity hack. Give me a green signal and I will start coding this today.\n\nBest,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Proposal: AI-Powered CV Screening to Accelerate Hiring\n\nHi [Manager Name],\n\nI’ve noticed that HR currently spends hours manually screening CVs for each recruitment cycle. This time‑intensive process not only delays hiring but also pulls valuable talent away from core activities.\n\nAn AI tool can perform the same screening in just 2 seconds, dramatically reducing the time spent on this task. By automating the initial filter, we free up HR to focus on higher‑value work, which directly boosts overall productivity across the team.\n\nI’d like to propose a short pilot to test this approach on our next hiring round. Could I get your green light to move forward?\n\nBest regards,\n[Your Name]",
+          "email": "Subject: Proposal: AI-Powered CV Screening to Accelerate Hiring\n\nHi [Manager Name],\n\nI’ve noticed that HR currently spends hours manually screening CVs for each recruitment cycle. This time‑intensive process not only delays hiring but also pulls valuable talent away from core activities.\n\nAn AI tool can perform the same screening in just 2 seconds, dramatically reducing the time spent on this task. By automating the initial filter, we free up HR to focus on higher‑value work, which directly boosts overall productivity across the team.\n\nI’d like to propose a short pilot to test this approach on our next hiring round. Could I get your green light to move forward?\n\nBest regards,\n[Your Name]",
+          "subject": "Proposal: AI-Powered CV Screening to Accelerate Hiring",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Brainstorming and slightly manipulative"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "HR takes hours to screen CVs.",
+                "recalled": true,
+                "keyword_match_ratio": 0.75,
+                "keywords_checked": [
+                  "tak",
+                  "hour",
+                  "screen",
+                  "cvs"
+                ]
+              },
+              {
+                "fact": "AI can do it in 2 seconds.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "second"
+                ]
+              },
+              {
+                "fact": "Boosts productivity.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "boost",
+                  "productivity"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.5,
+            "raw_score": 5,
+            "reasoning": "The email is persuasive and slightly manipulative but lacks a true brainstorming vibe, making it only moderately aligned with the requested tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.783
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Proposal: AI-Powered CV Screening Tool to Accelerate HR Efficiency  \n\nHi [Manager’s Name],\n\nI hope you’re doing well. I wanted to share a quick idea that could transform how our HR team handles candidate screening and free up valuable time for more strategic work.\n\n**Current Challenge**  \nOur HR team currently spends hours manually reviewing each CV, which slows down the hiring pipeline and limits our ability to respond quickly to top talent.\n\n**AI Solution**  \nI’ve identified an internal AI tool that can automatically screen CVs in just 2 seconds per application. This not only matches our current screening criteria but also learns from our hiring patterns to improve accuracy over time.\n\n**Benefits**  \n- **Speed:** Reduce screening time from hours to seconds.  \n- **Productivity:** Allow HR to focus on candidate engagement and strategic initiatives.  \n- **Competitive Edge:** Faster screening means we can secure top candidates before competitors even see their resumes.\n\nI’d love to discuss a pilot implementation for the next hiring cycle. A short meeting next week could help us outline the rollout plan and set success metrics.\n\nWould you be available for a 15‑minute chat on Tuesday or Thursday? I’m confident this tool will deliver immediate ROI and position us as an innovative leader in talent acquisition.\n\nLooking forward to your thoughts.\n\nBest regards,  \n[Your Name]  \n[Your Title]  \n[Your Department]  \n[Your Email]  \n[Your Phone Number]",
+          "email": "Subject: Proposal: AI-Powered CV Screening Tool to Accelerate HR Efficiency\n\nHi [Manager’s Name],\n\nI hope you’re doing well. I wanted to share a quick idea that could transform how our HR team handles candidate screening and free up valuable time for more strategic work.\n\n**Current Challenge**\nOur HR team currently spends hours manually reviewing each CV, which slows down the hiring pipeline and limits our ability to respond quickly to top talent.\n\n**AI Solution**\nI’ve identified an internal AI tool that can automatically screen CVs in just 2 seconds per application. This not only matches our current screening criteria but also learns from our hiring patterns to improve accuracy over time.\n\n**Benefits**\n- **Speed:** Reduce screening time from hours to seconds.\n- **Productivity:** Allow HR to focus on candidate engagement and strategic initiatives.\n- **Competitive Edge:** Faster screening means we can secure top candidates before competitors even see their resumes.\n\nI’d love to discuss a pilot implementation for the next hiring cycle. A short meeting next week could help us outline the rollout plan and set success metrics.\n\nWould you be available for a 15‑minute chat on Tuesday or Thursday? I’m confident this tool will deliver immediate ROI and position us as an innovative leader in talent acquisition.\n\nLooking forward to your thoughts.\n\nBest regards,\n[Your Name]\n[Your Title]\n[Your Department]\n[Your Email]\n[Your Phone Number]",
+          "subject": "Proposal: AI-Powered CV Screening Tool to Accelerate HR Efficiency",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Brainstorming and slightly manipulative"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 0.667,
+            "facts_recalled": 2,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "HR takes hours to screen CVs.",
+                "recalled": true,
+                "keyword_match_ratio": 0.75,
+                "keywords_checked": [
+                  "tak",
+                  "hour",
+                  "screen",
+                  "cvs"
+                ]
+              },
+              {
+                "fact": "AI can do it in 2 seconds.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "second"
+                ]
+              },
+              {
+                "fact": "Boosts productivity.",
+                "recalled": false,
+                "keyword_match_ratio": 0.5,
+                "keywords_checked": [
+                  "boost",
+                  "productivity"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.6,
+            "raw_score": 6,
+            "reasoning": "The email presents a proposal rather than a collaborative brainstorming session, but it includes persuasive, slightly manipulative elements to push for adoption.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.706
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 3,
+        "name": "Lead Generation AI Pitch",
+        "intent": "Pitching a lead generation AI to potential clients.",
+        "key_facts": "- Competitors are stealing clients using AI.\n- Our AI finds leads automatically.\n- 10 min demo.",
+        "tone": "Urgent and FOMO (Fear of missing out)",
+        "reference_email": "Subject: Do Not Let Competitors Win Your Next Clients\n\nHi there,\n\nI will be very straightforward with you. Your competitors are literally stealing your potential clients right now because they are using AI for lead generation, while you are still relying on old manual methods. We at SG Services have built a system that finds the exact target clients automatically. If you ignore this, it's basically your loss in the market. Give me just 10 minutes tomorrow, I will show you the magic directly. You won't regret it.\n\nRegards,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Immediate AI Lead Generation – 10 Min Demo\n\nHi [Client Name],\n\nAs you know, competitors are stealing clients using AI, and each day you delay, you risk losing valuable prospects to them. Our AI finds leads automatically, turning prospect discovery into a hands‑off process that fills your pipeline without extra effort.\n\nIf you schedule a 10 min demo this week, I can show you exactly how the system works and the immediate impact it can have on your lead volume. Missing this window means watching those leads go to your rivals and the revenue they bring.\n\nPlease let me know a convenient time for the demo, or book directly via my calendar link [Insert Calendar Link].\n\nBest regards,\n[Your Name]",
+          "email": "Subject: Immediate AI Lead Generation – 10 Min Demo\n\nHi [Client Name],\n\nAs you know, competitors are stealing clients using AI, and each day you delay, you risk losing valuable prospects to them. Our AI finds leads automatically, turning prospect discovery into a hands‑off process that fills your pipeline without extra effort.\n\nIf you schedule a 10 min demo this week, I can show you exactly how the system works and the immediate impact it can have on your lead volume. Missing this window means watching those leads go to your rivals and the revenue they bring.\n\nPlease let me know a convenient time for the demo, or book directly via my calendar link [Insert Calendar Link].\n\nBest regards,\n[Your Name]",
+          "subject": "Immediate AI Lead Generation – 10 Min Demo",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Urgent and FOMO (Fear of missing out)"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Competitors are stealing clients using AI.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "competitor",
+                  "steal",
+                  "client",
+                  "using"
+                ]
+              },
+              {
+                "fact": "Our AI finds leads automatically.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "find",
+                  "lead",
+                  "automatically"
+                ]
+              },
+              {
+                "fact": "10 min demo.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "min",
+                  "demo"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 1.0,
+            "raw_score": 10,
+            "reasoning": "Parsed from unstructured judge response",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.95
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Stop Losing Leads to Competitors – See Our AI in Action in 10 Minutes  \n\nDear [Recipient Name],\n\nCompetitors are already poaching your prospects with AI‑driven lead generation—and every day you wait, you’re handing them more opportunities. Our AI automatically uncovers high‑intent leads, qualifies them, and delivers them straight to your sales team, so you can close deals before the competition even knows they exist.\n\nI can demonstrate exactly how it works in a 10‑minute live demo. Spots are limited this week, and the next available slot is tomorrow at 2 PM EST. If you prefer a different time, just let me know.\n\nDon’t let another lead slip through your fingers. Click here to book your demo now, or reply to this email and I’ll lock in a time that works for you.\n\nBest regards,  \n[Your Name]  \n[Your Title]  \n[Your Company]  \n[Phone Number] | [Email Address] | [Website]",
+          "email": "Subject: Stop Losing Leads to Competitors – See Our AI in Action in 10 Minutes\n\nDear [Recipient Name],\n\nCompetitors are already poaching your prospects with AI‑driven lead generation—and every day you wait, you’re handing them more opportunities. Our AI automatically uncovers high‑intent leads, qualifies them, and delivers them straight to your sales team, so you can close deals before the competition even knows they exist.\n\nI can demonstrate exactly how it works in a 10‑minute live demo. Spots are limited this week, and the next available slot is tomorrow at 2 PM EST. If you prefer a different time, just let me know.\n\nDon’t let another lead slip through your fingers. Click here to book your demo now, or reply to this email and I’ll lock in a time that works for you.\n\nBest regards,\n[Your Name]\n[Your Title]\n[Your Company]\n[Phone Number] | [Email Address] | [Website]",
+          "subject": "Stop Losing Leads to Competitors – See Our AI in Action in 10 Minutes",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: Competitors are stealing clients using AI."
+            ],
+            "missed_facts": [
+              "Competitors are stealing clients using AI."
+            ],
+            "tone_requested": "Urgent and FOMO (Fear of missing out)"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 0.667,
+            "facts_recalled": 2,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Competitors are stealing clients using AI.",
+                "recalled": false,
+                "keyword_match_ratio": 0.25,
+                "keywords_checked": [
+                  "competitor",
+                  "steal",
+                  "client",
+                  "using"
+                ]
+              },
+              {
+                "fact": "Our AI finds leads automatically.",
+                "recalled": true,
+                "keyword_match_ratio": 0.667,
+                "keywords_checked": [
+                  "find",
+                  "lead",
+                  "automatically"
+                ]
+              },
+              {
+                "fact": "10 min demo.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "min",
+                  "demo"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.5,
+            "raw_score": 5,
+            "reasoning": "Parsed from unstructured judge response",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.672
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 4,
+        "name": "Project Deadline Extension",
+        "intent": "Asking for an extension on a project deadline.",
+        "key_facts": "- API is giving 503 errors.\n- Need 2 more days to fix the bugs.",
+        "tone": "Professional but slightly stressed",
+        "reference_email": "Subject: Request for 2-Day Deadline Extension\n\nHello manager,\n\nI need to tell you something urgent. Actually, the main API is continuously throwing 503 errors from morning and nothing is working properly. I am trying my best to fix it, but I will definitely need 2 more days to clear all the bugs. If we push this broken code now, clients will face huge issues. So please extend the deadline to Wednesday.\n\nRegards,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Request for 2-Day Extension Due to API Issues\n\nHi [Recipient Name],\n\nI wanted to update you on the project status. We are encountering persistent 503 errors from the API, which is blocking critical functionality and preventing us from completing the remaining bug fixes. To resolve these issues properly, we need an additional two days beyond the current deadline of [Date].\n\nGiven the time-sensitive nature of the rollout, I would greatly appreciate it if we could extend the deadline by 2 days. This will allow us to deliver a stable solution without compromising quality.\n\nPlease let me know if this adjustment is feasible. I’m ready to discuss any concerns you may have.\n\nThank you for your understanding.\n\nBest regards,\n[Your Name]",
+          "email": "Subject: Request for 2-Day Extension Due to API Issues\n\nHi [Recipient Name],\n\nI wanted to update you on the project status. We are encountering persistent 503 errors from the API, which is blocking critical functionality and preventing us from completing the remaining bug fixes. To resolve these issues properly, we need an additional two days beyond the current deadline of [Date].\n\nGiven the time-sensitive nature of the rollout, I would greatly appreciate it if we could extend the deadline by 2 days. This will allow us to deliver a stable solution without compromising quality.\n\nPlease let me know if this adjustment is feasible. I’m ready to discuss any concerns you may have.\n\nThank you for your understanding.\n\nBest regards,\n[Your Name]",
+          "subject": "Request for 2-Day Extension Due to API Issues",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Professional but slightly stressed"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 2,
+            "total_facts": 2,
+            "details": [
+              {
+                "fact": "API is giving 503 errors.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "api",
+                  "giv",
+                  "503",
+                  "error"
+                ]
+              },
+              {
+                "fact": "Need 2 more days to fix the bugs.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "need",
+                  "day",
+                  "fix",
+                  "bug"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.6,
+            "raw_score": 6,
+            "reasoning": "The email is professional, but the stress is only mildly conveyed through urgency, not strongly expressed.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.817
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Request for 2-Day Extension on Project Deadline Due to API Issues  \n\nDear [Recipient Name],\n\nI hope you are well. I am writing to inform you that we are encountering unexpected technical difficulties with the API, which is currently returning 503 errors. Our team is actively working to resolve these issues, but we anticipate that a complete fix will require an additional two days. Consequently, I would like to request a brief extension of the project deadline by two days to ensure the deliverable meets our quality standards.\n\nI understand the importance of adhering to timelines and apologize for any inconvenience this may cause. We have already implemented a workaround to minimize impact, and I will provide a status update by [date]. Thank you for your understanding and support.\n\nThank you for your consideration.\n\nSincerely,\n\n[Your Name]  \n[Your Title]  \n[Your Company]  \n[Phone Number]  \n[Email Address]",
+          "email": "Subject: Request for 2-Day Extension on Project Deadline Due to API Issues\n\nDear [Recipient Name],\n\nI hope you are well. I am writing to inform you that we are encountering unexpected technical difficulties with the API, which is currently returning 503 errors. Our team is actively working to resolve these issues, but we anticipate that a complete fix will require an additional two days. Consequently, I would like to request a brief extension of the project deadline by two days to ensure the deliverable meets our quality standards.\n\nI understand the importance of adhering to timelines and apologize for any inconvenience this may cause. We have already implemented a workaround to minimize impact, and I will provide a status update by [date]. Thank you for your understanding and support.\n\nThank you for your consideration.\n\nSincerely,\n\n[Your Name]\n[Your Title]\n[Your Company]\n[Phone Number]\n[Email Address]",
+          "subject": "Request for 2-Day Extension on Project Deadline Due to API Issues",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: Need 2 more days to fix the bugs."
+            ],
+            "missed_facts": [
+              "Need 2 more days to fix the bugs."
+            ],
+            "tone_requested": "Professional but slightly stressed"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 2,
+            "total_facts": 2,
+            "details": [
+              {
+                "fact": "API is giving 503 errors.",
+                "recalled": true,
+                "keyword_match_ratio": 0.75,
+                "keywords_checked": [
+                  "api",
+                  "giv",
+                  "503",
+                  "error"
+                ]
+              },
+              {
+                "fact": "Need 2 more days to fix the bugs.",
+                "recalled": true,
+                "keyword_match_ratio": 0.75,
+                "keywords_checked": [
+                  "need",
+                  "day",
+                  "fix",
+                  "bug"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.7,
+            "raw_score": 7,
+            "reasoning": "The email is professional and courteous, but the stress is only subtly conveyed through the urgency of the request and brief apology.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.85
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 5,
+        "name": "Server Crash Complaint",
+        "intent": "Complaining about a server crash to the hosting provider.",
+        "key_facts": "- Server down for 3 hours.\n- Losing users.\n- Need immediate fix.",
+        "tone": "Frustrated and urgent",
+        "reference_email": "Subject: Immediate Action Required - Server Down for 3 Hours\n\nHi support team,\n\nWhat is actually going on? My server has been completely down for the last 3 hours. I am losing real users and money every single minute because of your service. I already opened a ticket but nobody is replying. Is anyone even looking into this? I need this fixed right now, otherwise I am shifting to another provider today.\n\nRegards,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Urgent: Server Outage for 3 Hours – Immediate Action Required\n\nDear [Hosting Provider Support],\n\nI am writing to report a critical server outage that has been ongoing for the past 3 hours. During this downtime, we have experienced a loss of active users and are incurring significant opportunity costs as our services remain unavailable.\n\nWe need an immediate fix to restore service as soon as possible. Please confirm when you can begin remediation and provide an estimated time to resolution. If you require additional information, let me know now so we can expedite the process.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n[Your Name]\n[Your Title]\n[Company Name]",
+          "email": "Subject: Urgent: Server Outage for 3 Hours – Immediate Action Required\n\nDear [Hosting Provider Support],\n\nI am writing to report a critical server outage that has been ongoing for the past 3 hours. During this downtime, we have experienced a loss of active users and are incurring significant opportunity costs as our services remain unavailable.\n\nWe need an immediate fix to restore service as soon as possible. Please confirm when you can begin remediation and provide an estimated time to resolution. If you require additional information, let me know now so we can expedite the process.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n[Your Name]\n[Your Title]\n[Company Name]",
+          "subject": "Urgent: Server Outage for 3 Hours – Immediate Action Required",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Frustrated and urgent"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Server down for 3 hours.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "server",
+                  "down",
+                  "hour"
+                ]
+              },
+              {
+                "fact": "Losing users.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "los",
+                  "user"
+                ]
+              },
+              {
+                "fact": "Need immediate fix.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "need",
+                  "immediate",
+                  "fix"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.6,
+            "raw_score": 6,
+            "reasoning": "Conveys urgency but lacks overt frustration.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.75,
+            "llm_quality_score": 0.7,
+            "format_score": 0.8,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": false
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.783
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Urgent: Server Down for 3 Hours – Immediate Action Required\n\nDear Hosting Support Team,\n\nI am writing to express my extreme frustration regarding the server outage that has persisted for the past three hours. During this downtime, we have experienced a significant loss of users and revenue, and the situation is becoming increasingly critical.\n\nWe need an immediate resolution to restore full service. Please prioritize this issue and provide a definitive timeline for when the server will be back online. If there are any steps we need to take on our end, inform us immediately so we can act without delay.\n\nYour prompt attention to this matter is essential to prevent further damage to our business and reputation.\n\nThank you for your swift action.\n\nSincerely,\n\n[Your Name]  \n[Your Title]  \n[Your Company]  \n[Phone Number]  \n[Email Address]",
+          "email": "Subject: Urgent: Server Down for 3 Hours – Immediate Action Required\n\nDear Hosting Support Team,\n\nI am writing to express my extreme frustration regarding the server outage that has persisted for the past three hours. During this downtime, we have experienced a significant loss of users and revenue, and the situation is becoming increasingly critical.\n\nWe need an immediate resolution to restore full service. Please prioritize this issue and provide a definitive timeline for when the server will be back online. If there are any steps we need to take on our end, inform us immediately so we can act without delay.\n\nYour prompt attention to this matter is essential to prevent further damage to our business and reputation.\n\nThank you for your swift action.\n\nSincerely,\n\n[Your Name]\n[Your Title]\n[Your Company]\n[Phone Number]\n[Email Address]",
+          "subject": "Urgent: Server Down for 3 Hours – Immediate Action Required",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Frustrated and urgent"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Server down for 3 hours.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "server",
+                  "down",
+                  "hour"
+                ]
+              },
+              {
+                "fact": "Losing users.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "los",
+                  "user"
+                ]
+              },
+              {
+                "fact": "Need immediate fix.",
+                "recalled": true,
+                "keyword_match_ratio": 0.667,
+                "keywords_checked": [
+                  "need",
+                  "immediate",
+                  "fix"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.9,
+            "raw_score": 9,
+            "reasoning": "The email consistently conveys strong frustration and urgency, matching the requested tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.75,
+            "llm_quality_score": 0.7,
+            "format_score": 0.8,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": false
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.883
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 6,
+        "name": "Out-of-Scope Client Request",
+        "intent": "Refusing a client's request to add more features for free.",
+        "key_facts": "- Initial budget was for 3 features.\n- Client asking for 2 extra.\n- Need more payment.",
+        "tone": "Polite but strict",
+        "reference_email": "Subject: Scope and Budget for Additional Features\n\nHi client,\n\nI saw your message about the new features. But see, when we agreed on the budget, it was strictly for the first 3 features only. Now you are asking for 2 more complex things. It takes a lot of time and brainpower to code these. I cannot do this for free, it's not logical at all. If you really need them, we have to increase the budget. Let me know what you want to do.\n\nRegards,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Scope and Budget for Additional Features\n\nHi [Client Name],\n\nThank you for your interest in expanding the project. I want to confirm that our original agreement covered the three features outlined in the initial budget. The two additional features you requested fall outside that scope.\n\nImplementing these extras will require additional development time, testing, and support resources, so they cannot be included at no cost. If you would like to proceed, we will need to update the budget and obtain approval before work begins.\n\nPlease let me know how you would like to move forward.\n\nRegards,\n[Your Name]",
+          "email": "Subject: Scope and Budget for Additional Features\n\nHi [Client Name],\n\nThank you for your interest in expanding the project. I want to confirm that our original agreement covered the three features outlined in the initial budget. The two additional features you requested fall outside that scope.\n\nImplementing these extras will require additional development time, testing, and support resources, so they cannot be included at no cost. If you would like to proceed, we will need to update the budget and obtain approval before work begins.\n\nPlease let me know how you would like to move forward.\n\nRegards,\n[Your Name]",
+          "subject": "Scope and Budget for Additional Features",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: Need more payment."
+            ],
+            "missed_facts": [
+              "Need more payment."
+            ],
+            "tone_requested": "Polite but strict"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 0.667,
+            "facts_recalled": 2,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Initial budget was for 3 features.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "initial",
+                  "budget",
+                  "featur"
+                ]
+              },
+              {
+                "fact": "Client asking for 2 extra.",
+                "recalled": true,
+                "keyword_match_ratio": 0.667,
+                "keywords_checked": [
+                  "client",
+                  "ask",
+                  "extra"
+                ]
+              },
+              {
+                "fact": "Need more payment.",
+                "recalled": false,
+                "keyword_match_ratio": 0.5,
+                "keywords_checked": [
+                  "need",
+                  "payment"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.9,
+            "raw_score": 9,
+            "reasoning": "The email is courteous yet firm, matching the requested polite but strict tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.806
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Regarding Additional Features Request\n\nDear [Client Name],\n\nThank you for your continued partnership. I appreciate your enthusiasm for enhancing the project with two additional features beyond the original scope.\n\nAs outlined in our initial agreement, the budget covered three specified features. Adding the extra functionalities would require additional development time and resources, which necessitates a revised payment arrangement.\n\nWe are prepared to implement these enhancements upon receipt of an additional payment of [amount] (or as per our standard rate). Alternatively, we can discuss a phased approach or a separate contract that includes these new features.\n\nPlease let us know your preferred option, and we will be glad to move forward accordingly.\n\nThank you for your understanding.\n\nBest regards,\n\n[Your Name]  \n[Your Title]  \n[Company Name]  \n[Phone Number]  \n[Email Address]",
+          "email": "Subject: Regarding Additional Features Request\n\nDear [Client Name],\n\nThank you for your continued partnership. I appreciate your enthusiasm for enhancing the project with two additional features beyond the original scope.\n\nAs outlined in our initial agreement, the budget covered three specified features. Adding the extra functionalities would require additional development time and resources, which necessitates a revised payment arrangement.\n\nWe are prepared to implement these enhancements upon receipt of an additional payment of [amount] (or as per our standard rate). Alternatively, we can discuss a phased approach or a separate contract that includes these new features.\n\nPlease let us know your preferred option, and we will be glad to move forward accordingly.\n\nThank you for your understanding.\n\nBest regards,\n\n[Your Name]\n[Your Title]\n[Company Name]\n[Phone Number]\n[Email Address]",
+          "subject": "Regarding Additional Features Request",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: Need more payment."
+            ],
+            "missed_facts": [
+              "Need more payment."
+            ],
+            "tone_requested": "Polite but strict"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 0.667,
+            "facts_recalled": 2,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Initial budget was for 3 features.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "initial",
+                  "budget",
+                  "featur"
+                ]
+              },
+              {
+                "fact": "Client asking for 2 extra.",
+                "recalled": true,
+                "keyword_match_ratio": 0.667,
+                "keywords_checked": [
+                  "client",
+                  "ask",
+                  "extra"
+                ]
+              },
+              {
+                "fact": "Need more payment.",
+                "recalled": false,
+                "keyword_match_ratio": 0.5,
+                "keywords_checked": [
+                  "need",
+                  "payment"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.9,
+            "raw_score": 9,
+            "reasoning": "The email is courteous yet firmly asserts the need for additional payment, matching a polite but strict tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.806
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 7,
+        "name": "App Bug Apology",
+        "intent": "Apologizing to a user for a bug in the app.",
+        "key_facts": "- Login button was not working yesterday.\n- It is fixed now.\n- Added 10 free credits.",
+        "tone": "Apologetic and friendly",
+        "reference_email": "Subject: Sorry About Yesterday's Login Issue\n\nHello user,\n\nI am really sorry for the hassle you faced yesterday. Actually, there was a hidden bug in our code and the login button just stopped working. I know it was super annoying. But the good news is, I personally sat down and fixed it completely. It is working perfectly now. To make up for your lost time, I added 10 free credits to your account. Enjoy!\n\nBest,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Apology for Login Issue and Update\n\nHi [User Name],\n\nWe sincerely apologize for the inconvenience caused by the login button not working yesterday. Our team identified the issue and has now resolved it, so you should be able to log in without any problems.\n\nAs a token of our appreciation for your patience, we’ve added 10 free credits to your account. These credits are available immediately and will appear in your dashboard.\n\nIf you encounter any further issues or have questions, please don’t hesitate to reach out. We value your experience and are committed to making things right.\n\nThank you for your understanding.\n\nBest regards,\n[Your Name]\n[Your Title]\n[Company Name]",
+          "email": "Subject: Apology for Login Issue and Update\n\nHi [User Name],\n\nWe sincerely apologize for the inconvenience caused by the login button not working yesterday. Our team identified the issue and has now resolved it, so you should be able to log in without any problems.\n\nAs a token of our appreciation for your patience, we’ve added 10 free credits to your account. These credits are available immediately and will appear in your dashboard.\n\nIf you encounter any further issues or have questions, please don’t hesitate to reach out. We value your experience and are committed to making things right.\n\nThank you for your understanding.\n\nBest regards,\n[Your Name]\n[Your Title]\n[Company Name]",
+          "subject": "Apology for Login Issue and Update",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: It is fixed now."
+            ],
+            "missed_facts": [
+              "It is fixed now."
+            ],
+            "tone_requested": "Apologetic and friendly"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Login button was not working yesterday.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "login",
+                  "button",
+                  "work",
+                  "yesterday"
+                ]
+              },
+              {
+                "fact": "It is fixed now.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "fix"
+                ]
+              },
+              {
+                "fact": "Added 10 free credits.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "add",
+                  "credit"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 1.0,
+            "raw_score": 10,
+            "reasoning": "The email consistently conveys sincere apology and a warm, friendly tone throughout.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.95
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Apology for Yesterday’s Login Issue and Your Free Credits\n\nDear [User Name],\n\nWe sincerely apologize for the inconvenience caused by the login button not working yesterday. Our team has resolved the issue, and the login function is now fully operational.\n\nAs a token of our appreciation for your patience, we have added 10 free credits to your account. These credits are available immediately and can be used for any of our premium features.\n\nIf you experience any further issues or have any questions, please don’t hesitate to reach out. We value your trust and are committed to providing a smooth experience.\n\nThank you for your understanding and continued support.\n\nBest regards,\n\n[Your Name]  \nCustomer Success Manager  \n[Company Name]  \n[Phone Number] | [Email Address]  \n[Company Website]",
+          "email": "Subject: Apology for Yesterday’s Login Issue and Your Free Credits\n\nDear [User Name],\n\nWe sincerely apologize for the inconvenience caused by the login button not working yesterday. Our team has resolved the issue, and the login function is now fully operational.\n\nAs a token of our appreciation for your patience, we have added 10 free credits to your account. These credits are available immediately and can be used for any of our premium features.\n\nIf you experience any further issues or have any questions, please don’t hesitate to reach out. We value your trust and are committed to providing a smooth experience.\n\nThank you for your understanding and continued support.\n\nBest regards,\n\n[Your Name]\nCustomer Success Manager\n[Company Name]\n[Phone Number] | [Email Address]\n[Company Website]",
+          "subject": "Apology for Yesterday’s Login Issue and Your Free Credits",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: It is fixed now."
+            ],
+            "missed_facts": [
+              "It is fixed now."
+            ],
+            "tone_requested": "Apologetic and friendly"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Login button was not working yesterday.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "login",
+                  "button",
+                  "work",
+                  "yesterday"
+                ]
+              },
+              {
+                "fact": "It is fixed now.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "fix"
+                ]
+              },
+              {
+                "fact": "Added 10 free credits.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "add",
+                  "credit"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 1.0,
+            "raw_score": 10,
+            "reasoning": "The email effectively conveys sincere apology and a friendly, appreciative tone throughout.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.95
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 8,
+        "name": "Senior Developer Help Request",
+        "intent": "Asking a senior developer for help with a complex bug.",
+        "key_facts": "- Stuck on an API integration for 5 hours.\n- Read docs but still failing.",
+        "tone": "Respectful and seeking help",
+        "reference_email": "Subject: Need 5 Minutes of Help With API Integration\n\nHi brother,\n\nI am stuck in a huge problem. I have been trying to integrate this new API for the last 5 hours and nothing is working. I read the whole documentation and tried all the methods, but it keeps giving authentication errors. My brain is totally fried right now. Can you please give me just 5 minutes and see what I am doing wrong? It would be a huge help.\n\nThanks,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Request for Assistance with API Integration Bug\n\nHi [Senior Developer Name],\n\nI hope you’re doing well. I’m currently stuck on an API integration that I’ve been troubleshooting for the past 5 hours. I’ve reviewed the documentation thoroughly, but the integration is still failing, and I’m not sure what I’m missing.\n\nWould you be available for a brief 15‑minute call or a quick look at my code snippet? Any guidance you could share would be greatly appreciated, and I’d be happy to share what I’ve tried so far.\n\nThank you very much for your time and help.\n\nBest regards,\n[Your Name]",
+          "email": "Subject: Request for Assistance with API Integration Bug\n\nHi [Senior Developer Name],\n\nI hope you’re doing well. I’m currently stuck on an API integration that I’ve been troubleshooting for the past 5 hours. I’ve reviewed the documentation thoroughly, but the integration is still failing, and I’m not sure what I’m missing.\n\nWould you be available for a brief 15‑minute call or a quick look at my code snippet? Any guidance you could share would be greatly appreciated, and I’d be happy to share what I’ve tried so far.\n\nThank you very much for your time and help.\n\nBest regards,\n[Your Name]",
+          "subject": "Request for Assistance with API Integration Bug",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Respectful and seeking help"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 2,
+            "total_facts": 2,
+            "details": [
+              {
+                "fact": "Stuck on an API integration for 5 hours.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "stuck",
+                  "api",
+                  "integration",
+                  "hour"
+                ]
+              },
+              {
+                "fact": "Read docs but still failing.",
+                "recalled": true,
+                "keyword_match_ratio": 0.75,
+                "keywords_checked": [
+                  "read",
+                  "doc",
+                  "still",
+                  "fail"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 1.0,
+            "raw_score": 10,
+            "reasoning": "The email is polite, acknowledges the senior developer’s time, clearly states the issue, and requests assistance respectfully.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.95
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Request for Assistance with Stripe Connect API Integration Bug\n\nDear Alex,\n\nI hope you’re doing well. I’m currently stuck on a complex bug with the Stripe Connect API integration for the new subscription feature. Over the past five hours, I’ve thoroughly reviewed the documentation and tried multiple approaches, but I’m still encountering a 401 Unauthorized error when calling the `/transfers` endpoint.\n\nGiven your expertise with Stripe integrations, I would greatly appreciate any guidance you could provide. If you have a few minutes this week, perhaps we could schedule a brief call or meet in person to walk through the issue. I’m available Tuesday from 10:00–11:00 AM or Wednesday from 2:00–3:00 PM, but I’m flexible to fit your schedule.\n\nThank you very much for your time and assistance.\n\nBest regards,\nJordan Lee\nJunior Software Engineer\nPhone: (555) 123-4567\nEmail: jordan.lee@company.com\nCompany: TechSolutions Inc.",
+          "email": "Subject: Request for Assistance with Stripe Connect API Integration Bug\n\nDear Alex,\n\nI hope you’re doing well. I’m currently stuck on a complex bug with the Stripe Connect API integration for the new subscription feature. Over the past five hours, I’ve thoroughly reviewed the documentation and tried multiple approaches, but I’m still encountering a 401 Unauthorized error when calling the `/transfers` endpoint.\n\nGiven your expertise with Stripe integrations, I would greatly appreciate any guidance you could provide. If you have a few minutes this week, perhaps we could schedule a brief call or meet in person to walk through the issue. I’m available Tuesday from 10:00–11:00 AM or Wednesday from 2:00–3:00 PM, but I’m flexible to fit your schedule.\n\nThank you very much for your time and assistance.\n\nBest regards,\nJordan Lee\nJunior Software Engineer\nPhone: (555) 123-4567\nEmail: jordan.lee@company.com\nCompany: TechSolutions Inc.",
+          "subject": "Request for Assistance with Stripe Connect API Integration Bug",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Some key facts may be missing: Read docs but still failing."
+            ],
+            "missed_facts": [
+              "Read docs but still failing."
+            ],
+            "tone_requested": "Respectful and seeking help"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 0.5,
+            "facts_recalled": 1,
+            "total_facts": 2,
+            "details": [
+              {
+                "fact": "Stuck on an API integration for 5 hours.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "stuck",
+                  "api",
+                  "integration",
+                  "hour"
+                ]
+              },
+              {
+                "fact": "Read docs but still failing.",
+                "recalled": false,
+                "keyword_match_ratio": 0.5,
+                "keywords_checked": [
+                  "read",
+                  "doc",
+                  "still",
+                  "fail"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.9,
+            "raw_score": 9,
+            "reasoning": "The email is polite, respectful, and clearly seeks assistance while offering flexible meeting times.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.75
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 9,
+        "name": "Early Task Completion Update",
+        "intent": "Updating the team about finishing a task early.",
+        "key_facts": "- Database migration is 100% complete.\n- No errors found.\n- Taking the rest of the day off.",
+        "tone": "Happy and casual",
+        "reference_email": "Subject: Database Migration Completed Successfully\n\nHello team,\n\nGood news! I just finished the whole database migration and tested everything. There are zero errors and it's working super smooth. Since I finished the whole week's task early, I am going to log off for the rest of the day and take some rest. If anything urgent comes up, just call my phone. See you guys tomorrow!\n\nBest,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Task Complete – Database Migration Done\n\nHi Team,\n\nGreat news – the database migration is 100% complete and we didn’t find any errors. I’m taking the rest of the day off to celebrate, but I’ll be back tomorrow ready to tackle anything else.\n\nIf anything urgent comes up today, feel free to ping me on my mobile at [Phone Number] or reply to this email. I’ll respond as soon as I can.\n\nThanks for the smooth run!\n\nBest,\n[Your Name]",
+          "email": "Subject: Task Complete – Database Migration Done\n\nHi Team,\n\nGreat news – the database migration is 100% complete and we didn’t find any errors. I’m taking the rest of the day off to celebrate, but I’ll be back tomorrow ready to tackle anything else.\n\nIf anything urgent comes up today, feel free to ping me on my mobile at [Phone Number] or reply to this email. I’ll respond as soon as I can.\n\nThanks for the smooth run!\n\nBest,\n[Your Name]",
+          "subject": "Task Complete – Database Migration Done",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Happy and casual"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 0.667,
+            "facts_recalled": 2,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Database migration is 100% complete.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "database",
+                  "migration",
+                  "100",
+                  "complete"
+                ]
+              },
+              {
+                "fact": "No errors found.",
+                "recalled": false,
+                "keyword_match_ratio": 0.5,
+                "keywords_checked": [
+                  "error",
+                  "found"
+                ]
+              },
+              {
+                "fact": "Taking the rest of the day off.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "rest",
+                  "off"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.5,
+            "raw_score": 5,
+            "reasoning": "Parsed from unstructured judge response",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.75,
+            "llm_quality_score": 0.7,
+            "format_score": 0.8,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": false,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.639
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Database Migration Complete – Taking the Rest of the Day Off\n\nHi Team,\n\nGreat news! The database migration is 100% complete and we’ve found no errors. Everything looks smooth and ready for the next phase.\n\nSince we’re ahead of schedule, I’m planning to take the rest of the day off to recharge. I’ll be back tomorrow and ready to dive back in.\n\nIf anything comes up, feel free to reach out. Otherwise, enjoy the rest of the day!\n\nThanks,\n[Your Name]  \n[Your Title]  \n[Your Contact Information]",
+          "email": "Subject: Database Migration Complete – Taking the Rest of the Day Off\n\nHi Team,\n\nGreat news! The database migration is 100% complete and we’ve found no errors. Everything looks smooth and ready for the next phase.\n\nSince we’re ahead of schedule, I’m planning to take the rest of the day off to recharge. I’ll be back tomorrow and ready to dive back in.\n\nIf anything comes up, feel free to reach out. Otherwise, enjoy the rest of the day!\n\nThanks,\n[Your Name]\n[Your Title]\n[Your Contact Information]",
+          "subject": "Database Migration Complete – Taking the Rest of the Day Off",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Happy and casual"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 3,
+            "total_facts": 3,
+            "details": [
+              {
+                "fact": "Database migration is 100% complete.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "database",
+                  "migration",
+                  "100",
+                  "complete"
+                ]
+              },
+              {
+                "fact": "No errors found.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "error",
+                  "found"
+                ]
+              },
+              {
+                "fact": "Taking the rest of the day off.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "rest",
+                  "off"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 1.0,
+            "raw_score": 10,
+            "reasoning": "The email uses upbeat, friendly language and a casual tone that matches the requested happy and casual style.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.75,
+            "llm_quality_score": 0.7,
+            "format_score": 0.8,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": false,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.917
+        }
+      }
+    },
+    {
+      "scenario": {
+        "id": 10,
+        "name": "Performance Review Raise Request",
+        "intent": "Asking for a raise during performance review.",
+        "key_facts": "- Handled 3 major projects alone.\n- Saved company money by optimizing servers.",
+        "tone": "Confident and logical",
+        "reference_email": "Subject: Salary Discussion During Performance Review\n\nHi manager,\n\nAs we are doing the performance review, I want to talk about my salary. In the last 6 months, I handled 3 major projects completely alone without any issues. Also, remember I optimized our servers? That alone is saving the company a lot of money every month. Based on the real value I am bringing to the company, I think I deserve a solid raise now. Let's discuss this openly.\n\nRegards,\n[Your Name]"
+      },
+      "strategy_a": {
+        "generation": {
+          "full_response": "Subject: Request to Discuss Salary Adjustment Following Performance Review\n\nHi [Manager Name],\n\nDuring our recent performance review, I wanted to highlight two key contributions that have delivered measurable value to the company. First, I handled three major projects independently, ensuring they were completed on schedule and within scope. Second, by optimizing our server infrastructure, I saved the company money through reduced operational costs. These results demonstrate my ability to drive efficiency and deliver results.\n\nGiven these achievements and the positive impact on our bottom line, I would like to discuss a salary adjustment that reflects the value I have contributed. Could we schedule a 15‑minute meeting next week to review the details and explore appropriate compensation?\n\nThank you for considering this request.\n\nBest regards,\n[Your Name]",
+          "email": "Subject: Request to Discuss Salary Adjustment Following Performance Review\n\nHi [Manager Name],\n\nDuring our recent performance review, I wanted to highlight two key contributions that have delivered measurable value to the company. First, I handled three major projects independently, ensuring they were completed on schedule and within scope. Second, by optimizing our server infrastructure, I saved the company money through reduced operational costs. These results demonstrate my ability to drive efficiency and deliver results.\n\nGiven these achievements and the positive impact on our bottom line, I would like to discuss a salary adjustment that reflects the value I have contributed. Could we schedule a 15‑minute meeting next week to review the details and explore appropriate compensation?\n\nThank you for considering this request.\n\nBest regards,\n[Your Name]",
+          "subject": "Request to Discuss Salary Adjustment Following Performance Review",
+          "strategy": "A - Guided Professional Writing",
+          "strategy_short": "Advanced",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": true,
+            "issues": [],
+            "missed_facts": [],
+            "tone_requested": "Confident and logical"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 2,
+            "total_facts": 2,
+            "details": [
+              {
+                "fact": "Handled 3 major projects alone.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "handl",
+                  "major",
+                  "project",
+                  "alone"
+                ]
+              },
+              {
+                "fact": "Saved company money by optimizing servers.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "sav",
+                  "company",
+                  "money",
+                  "optimiz",
+                  "server"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.8,
+            "raw_score": 8,
+            "reasoning": "The email is professional, logically structured, and conveys achievements confidently, though it could be slightly more assertive to fully match a confident tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.85,
+            "llm_quality_score": 0.7,
+            "format_score": 1.0,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": true
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.883
+        }
+      },
+      "strategy_b": {
+        "generation": {
+          "full_response": "Subject: Request for Salary Review and Adjustment\n\nDear [Manager’s Name],\n\nI hope you are well. As we conclude this performance review cycle, I would like to highlight two key contributions that I believe merit consideration for a salary adjustment.\n\nFirst, I have successfully led and delivered three major projects independently, meeting all milestones and exceeding client expectations. Managing the full project lifecycle without additional support demonstrates both leadership and technical proficiency.\n\nSecond, I implemented server optimization initiatives that reduced operational costs by approximately [X%] (or $X), directly contributing to the company's financial performance. This effort required a thorough analysis of infrastructure and the deployment of efficient configurations, resulting in measurable savings.\n\nThese achievements align with the company's strategic goals and reflect my commitment to delivering value. In light of this performance, I would like to discuss a salary increase that appropriately reflects my contributions and aligns with current market benchmarks.\n\nI am happy to provide further details or supporting data at your convenience. Thank you for your time and consideration.\n\nSincerely,\n[Your Name]  \n[Your Title]  \n[Phone Number]  \n[Email Address]",
+          "email": "Subject: Request for Salary Review and Adjustment\n\nDear [Manager’s Name],\n\nI hope you are well. As we conclude this performance review cycle, I would like to highlight two key contributions that I believe merit consideration for a salary adjustment.\n\nFirst, I have successfully led and delivered three major projects independently, meeting all milestones and exceeding client expectations. Managing the full project lifecycle without additional support demonstrates both leadership and technical proficiency.\n\nSecond, I implemented server optimization initiatives that reduced operational costs by approximately [X%] (or $X), directly contributing to the company's financial performance. This effort required a thorough analysis of infrastructure and the deployment of efficient configurations, resulting in measurable savings.\n\nThese achievements align with the company's strategic goals and reflect my commitment to delivering value. In light of this performance, I would like to discuss a salary increase that appropriately reflects my contributions and aligns with current market benchmarks.\n\nI am happy to provide further details or supporting data at your convenience. Thank you for your time and consideration.\n\nSincerely,\n[Your Name]\n[Your Title]\n[Phone Number]\n[Email Address]",
+          "subject": "Request for Salary Review and Adjustment",
+          "strategy": "B - Basic Baseline",
+          "strategy_short": "Basic",
+          "model": "command-a-plus-05-2026",
+          "provider": "Cohere",
+          "verification": {
+            "passed": false,
+            "issues": [
+              "Internal planning text is visible",
+              "Some key facts may be missing: Saved company money by optimizing servers."
+            ],
+            "missed_facts": [
+              "Saved company money by optimizing servers."
+            ],
+            "tone_requested": "Confident and logical"
+          }
+        },
+        "evaluation": {
+          "metric_1_fact_recall": {
+            "score": 1.0,
+            "facts_recalled": 2,
+            "total_facts": 2,
+            "details": [
+              {
+                "fact": "Handled 3 major projects alone.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "handl",
+                  "major",
+                  "project",
+                  "alone"
+                ]
+              },
+              {
+                "fact": "Saved company money by optimizing servers.",
+                "recalled": true,
+                "keyword_match_ratio": 1.0,
+                "keywords_checked": [
+                  "sav",
+                  "company",
+                  "money",
+                  "optimiz",
+                  "server"
+                ]
+              }
+            ],
+            "method": "Automated keyword/synonym matching with 55% threshold"
+          },
+          "metric_2_tone_accuracy": {
+            "score": 0.9,
+            "raw_score": 9,
+            "reasoning": "The email is structured, evidence-based, and assertive, matching a confident and logical tone.",
+            "method": "Judge-based"
+          },
+          "metric_3_professional_quality": {
+            "score": 0.75,
+            "llm_quality_score": 0.7,
+            "format_score": 0.8,
+            "sub_scores": {
+              "grammar": 7,
+              "clarity": 7,
+              "conciseness": 7,
+              "professional_polish": 7
+            },
+            "format_checks": {
+              "subject_line": true,
+              "greeting": true,
+              "body_length": true,
+              "sign_off": true,
+              "no_internal_notes": false
+            },
+            "main_weakness": "None",
+            "method": "Judge-based + automated format checks"
+          },
+          "overall_score": 0.883
+        }
+      }
+    }
+  ]
+}

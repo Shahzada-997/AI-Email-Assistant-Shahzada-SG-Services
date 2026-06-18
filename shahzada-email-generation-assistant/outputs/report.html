@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shahzada Email Generation Assistant - Evaluation Report</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 34px; background:#07100a; color:#d6eedd; }
+.card { border:1px solid rgba(82,183,136,.25); background:#0b120c; border-radius:12px; padding:18px; margin-bottom:18px; }
+h1 { margin-bottom:4px; }
+.sub { color:#7aaa84; font-size:13px; }
+table { width:100%; border-collapse: collapse; margin-top:14px; }
+th,td { border-bottom:1px solid rgba(82,183,136,.16); padding:9px; text-align:left; }
+th { color:#52b788; font-size:12px; text-transform:uppercase; }
+.metric { display:inline-block; min-width:180px; margin:8px 14px 8px 0; padding:12px; border:1px solid rgba(82,183,136,.18); border-radius:10px; background:#08120b; }
+.metric b { font-size:24px; }
+</style>
+</head>
+<body>
+<h1>Shahzada Email Generation Assistant</h1>
+<div class="sub">Generated: June 19, 2026 01:38 · Model: Cohere / command-a-plus-05-2026 · Scenarios: 10</div>
+
+<div class="card">
+<h2>Advanced Prompt Engineering Declared</h2>
+<p><b>Technique:</b> Role-Playing + Few-Shot Examples + Private Structured Planning.</p>
+<p>The advanced strategy assigns a professional communications role, provides two reference examples, silently checks facts/tone/format before writing, and returns only the final email.</p>
+</div>
+
+<div class="card">
+<h2>Metric Definitions</h2>
+<p><b>1. Fact Recall Score:</b> automated keyword matching checks how many required facts appear in the email.</p>
+<p><b>2. Tone Accuracy Score:</b> Judge-based scores whether the writing style matches the requested tone.</p>
+<p><b>3. Professional Quality and Format Score:</b> Quality scoring plus automated checks for subject line, greeting, body length, sign-off, and no hidden notes.</p>
+</div>
+
+<div class="card">
+<h2>Summary</h2>
+<div class="metric"><span>Strategy A Overall</span><br><b style="color:#52b788">0.851</b></div>
+<div class="metric"><span>Strategy B Overall</span><br><b style="color:#d4a850">0.833</b></div>
+<div class="metric"><span>Score Gap</span><br><b>2.2%</b></div>
+<p><b>Winner:</b> Strategy A - Advanced Prompt</p>
+<p><b>Production recommendation:</b> Use Strategy A - Advanced Prompt for production in this evaluated runtime because it achieved the higher overall score. Keep the other strategy available as a comparison/safety option, but keep the recommendation tied to the data.</p>
+</div>
+
+<div class="card">
+<h2>Raw Evaluation Data</h2>
+<table>
+<thead><tr><th>#</th><th>Scenario</th><th>Strategy</th><th>Fact Recall</th><th>Tone</th><th>Quality</th><th>Overall</th></tr></thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>AI Engineer Application Follow-Up</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>0.850</td>
+  <td><strong>0.950</strong></td>
+</tr>
+<tr>
+  <td>1</td>
+  <td>AI Engineer Application Follow-Up</td>
+  <td>B - Basic</td>
+  <td>1.000</td>
+  <td>0.900</td>
+  <td>0.850</td>
+  <td><strong>0.917</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Internal AI Tool Proposal</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>0.500</td>
+  <td>0.850</td>
+  <td><strong>0.783</strong></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Internal AI Tool Proposal</td>
+  <td>B - Basic</td>
+  <td>0.667</td>
+  <td>0.600</td>
+  <td>0.850</td>
+  <td><strong>0.706</strong></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Lead Generation AI Pitch</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>0.850</td>
+  <td><strong>0.950</strong></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Lead Generation AI Pitch</td>
+  <td>B - Basic</td>
+  <td>0.667</td>
+  <td>0.500</td>
+  <td>0.850</td>
+  <td><strong>0.672</strong></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Project Deadline Extension</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>0.600</td>
+  <td>0.850</td>
+  <td><strong>0.817</strong></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Project Deadline Extension</td>
+  <td>B - Basic</td>
+  <td>1.000</td>
+  <td>0.700</td>
+  <td>0.850</td>
+  <td><strong>0.850</strong></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Server Crash Complaint</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>0.600</td>
+  <td>0.750</td>
+  <td><strong>0.783</strong></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Server Crash Complaint</td>
+  <td>B - Basic</td>
+  <td>1.000</td>
+  <td>0.900</td>
+  <td>0.750</td>
+  <td><strong>0.883</strong></td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Out-of-Scope Client Request</td>
+  <td>A - Advanced</td>
+  <td>0.667</td>
+  <td>0.900</td>
+  <td>0.850</td>
+  <td><strong>0.806</strong></td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>Out-of-Scope Client Request</td>
+  <td>B - Basic</td>
+  <td>0.667</td>
+  <td>0.900</td>
+  <td>0.850</td>
+  <td><strong>0.806</strong></td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>App Bug Apology</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>0.850</td>
+  <td><strong>0.950</strong></td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>App Bug Apology</td>
+  <td>B - Basic</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>0.850</td>
+  <td><strong>0.950</strong></td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>Senior Developer Help Request</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>0.850</td>
+  <td><strong>0.950</strong></td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>Senior Developer Help Request</td>
+  <td>B - Basic</td>
+  <td>0.500</td>
+  <td>0.900</td>
+  <td>0.850</td>
+  <td><strong>0.750</strong></td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>Early Task Completion Update</td>
+  <td>A - Advanced</td>
+  <td>0.667</td>
+  <td>0.500</td>
+  <td>0.750</td>
+  <td><strong>0.639</strong></td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>Early Task Completion Update</td>
+  <td>B - Basic</td>
+  <td>1.000</td>
+  <td>1.000</td>
+  <td>0.750</td>
+  <td><strong>0.917</strong></td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>Performance Review Raise Request</td>
+  <td>A - Advanced</td>
+  <td>1.000</td>
+  <td>0.800</td>
+  <td>0.850</td>
+  <td><strong>0.883</strong></td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>Performance Review Raise Request</td>
+  <td>B - Basic</td>
+  <td>1.000</td>
+  <td>0.900</td>
+  <td>0.750</td>
+  <td><strong>0.883</strong></td>
+</tr></tbody>
+</table>
+</div>
+</body>
+</html>
